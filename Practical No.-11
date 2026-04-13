@@ -1,0 +1,100 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 APIs Demo</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+    #dragBox {
+      width: 100px;
+      height: 100px;
+      background: purples;
+      color: white;
+      text-align: center;
+      line-height: 100px;
+      cursor: grab;
+    }
+    #dropZone {
+      width: 200px;
+      height: 200px;
+      border: 2px dashed black;
+      margin-top: 20px;
+      text-align: center;
+      line-height: 200px;
+    }
+    button {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body bgcolor="pink">
+
+  <h1>HTML5 API Demo</h1>
+
+
+  <h2>1. Drag & Drop</h2>
+  <div id="dragBox" draggable="true">Drag me</div>
+  <div id="dropZone">Drop here</div>
+
+  <h2>2. Geolocation</h2>
+  <button onclick="getLocation()">Get Location</button>
+  <p id="location"></p>
+
+  <h2>3. Web Storage</h2>
+  <input type="text" id="dataInput" placeholder="Enter something">
+  <button onclick="saveData()">Save</button>
+  <button onclick="loadData()">Load</button>
+  <p id="storedData"></p>
+
+  <script>
+const dragBox = document.getElementById("dragBox");
+    const dropZone = document.getElementById("dropZone");
+
+    dragBox.addEventListener("dragstart", function(e) {
+      e.dataTransfer.setData("text", "Dragged!");
+    });
+
+    dropZone.addEventListener("dragover", function(e) {
+      e.preventDefault();
+    });
+
+    dropZone.addEventListener("drop", function(e) {
+      e.preventDefault();
+      dropZone.innerHTML = "Dropped!";
+    });
+
+    function getLocation() {
+      const output = document.getElementById("location");
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          position => {
+            output.innerHTML =
+              "Latitude: " + position.coords.latitude +
+              "<br>Longitude: " + position.coords.longitude;
+          },
+          error => {
+            output.innerHTML = "Error getting location.";
+          }
+        );
+      } else {
+        output.innerHTML = "Geolocation not supported.";
+      }
+    }
+
+    function saveData() {
+      const value = document.getElementById("dataInput").value;
+      localStorage.setItem("myData", value);
+
+    }
+
+    function loadData() {
+      const data = localStorage.getItem("myData");
+      document.getElementById("storedData").innerHTML = data || "No data found";
+    }
+  </script>
+
+</body>
+</html>
